@@ -1,15 +1,24 @@
 {
-	"plugins": ["prettier-plugin-tailwindcss"],
+	"plugins": [
+		"prettier-plugin-tailwindcss"
+	],
 	"tailwindConfig": "./tailwind.config.js",
-	"tailwindFunctions": ["clsx", "cn", "cva"],
+	"tailwindFunctions": [
+		"clsx",
+		"cn",
+		"cva"
+	],
 	"printWidth": 100,
-	"tabWidth": 2,
+	"tabWidth": 4,
 	"useTabs": true,
 	"semi": false,
-	"singleQuote": true,
+	"singleQuote": false,
 	"quoteProps": "as-needed",
 	"trailingComma": "es5",
 	"bracketSpacing": true,
 	"bracketSameLine": false,
-	"arrowParens": "avoid"
+	"arrowParens": "avoid",
+	"vueIndentScriptAndStyle": true,
+	"proseWrap": "always",
+	"htmlWhitespaceSensitivity": "strict"
 }
