@@ -1,0 +1,45 @@
+{
+  "name": "Auror Development Container",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "target": "dev",
+    "context": ".."
+  },
+  "workspaceMount": "source=${localWorkspaceFolder}/auror-app,target=/opt/app,type=bind,consistency=cached",
+  "workspaceFolder": "/opt/app",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vue.volar",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "ms-vscode.vscode-typescript-next",
+        "ms-vscode.vscode-json"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.codeActionsOnSave": {
+          "source.fixAll": "explicit"
+        },
+        "typescript.preferences.importModuleSpecifier": "relative",
+        "vue.server.hybridMode": true
+      }
+    }
+  },
+  "forwardPorts": [3000, 9229, 9230],
+  "portsAttributes": {
+    "3000": {
+      "label": "Nuxt Dev Server",
+      "onAutoForward": "openBrowser"
+    },
+    "9229": {
+      "label": "Node Debug Port"
+    },
+    "9230": {
+      "label": "Node Debug Port (Alt)"
+    }
+  },
+  "postCreateCommand": "npm install",
+  "remoteUser": "node"
+}
